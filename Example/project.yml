@@ -1,0 +1,49 @@
+name: AmplyAmplitudeExample
+options:
+  bundleIdPrefix: tools.amply.samples
+  deploymentTarget:
+    iOS: "15.0"
+  createIntermediateGroups: true
+  indentWidth: 4
+
+packages:
+  AmplyAmplitude:
+    path: ..
+  Amplitude-Swift:
+    url: https://github.com/amplitude/Amplitude-Swift
+    from: "1.9.0"
+
+targets:
+  AmplyAmplitudeExample:
+    type: application
+    platform: iOS
+    deploymentTarget: "15.0"
+    sources:
+      - path: Sources
+      # `AmplyConfig.plist` is git-ignored and normally absent; `AmplyConfig.example.plist` beside
+      # it is the template. Files listed under `sources` land in the Resources build phase.
+      - path: Resources
+        optional: true
+    settings:
+      PRODUCT_NAME: AmplyAmplitudeExample
+      PRODUCT_BUNDLE_IDENTIFIER: tools.amply.samples.amplitude
+      CODE_SIGN_STYLE: Automatic
+      DEVELOPMENT_TEAM: ""
+      GENERATE_INFOPLIST_FILE: YES
+      INFOPLIST_KEY_UILaunchScreen_Generation: YES
+      INFOPLIST_KEY_CFBundleDisplayName: Amply + Amplitude
+      MARKETING_VERSION: "1.0"
+      CURRENT_PROJECT_VERSION: "1"
+    dependencies:
+      - package: AmplyAmplitude
+        product: AmplyAmplitude
+      - package: Amplitude-Swift
+        product: AmplitudeSwift
+
+schemes:
+  AmplyAmplitudeExample:
+    build:
+      targets:
+        AmplyAmplitudeExample: all
+    run:
+      config: Debug

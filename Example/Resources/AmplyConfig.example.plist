@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Copy this file to AmplyConfig.plist (git-ignored), fill in your application's keys from
+	     the Amply dashboard, then `xcodegen generate` and rebuild. Without it the example runs on
+	     placeholder keys against an unreachable local address: events still reach Amply on the
+	     device and show in the app, nothing is sent anywhere. -->
+	<key>appId</key>
+	<string>tools.amply.samples.amplitude</string>
+
+	<key>apiKeyPublic</key>
+	<string>YOUR_API_KEY_PUBLIC</string>
+
+	<key>apiKeySecret</key>
+	<string>YOUR_API_KEY_SECRET</string>
+
+	<!-- Leave both empty to use Amply's production endpoints. -->
+	<key>configBaseUrl</key>
+	<string></string>
+
+	<key>backendBaseUrl</key>
+	<string></string>
+</dict>
+</plist>
