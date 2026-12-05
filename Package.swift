@@ -33,7 +33,7 @@ let package = Package(
     dependencies: [
         .package(url: "https://github.com/amplitude/Amplitude-Swift", from: "1.9.0")
     ] + (localAmplySDK == nil
-        ? [.package(url: "https://github.com/amply-tools/amply-sdk-ios", from: "0.21.0")]
+        ? [.package(url: "https://github.com/amply-tools/amply-sdk-ios", from: "0.22.0")]
         : []),
     targets: [
         .target(
